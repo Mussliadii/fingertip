@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr server/api.ts --outDir build",
     "preview": "node server/index.ts",
     "samples": "node eval/export-samples.ts",
     "test": "node --test test/*.test.ts",

@@ -54,14 +54,14 @@ Layout rules, braille, the hand guide, PDF and STL are ordinary code.
 
 ## Run it
 
-Needs Node 22.18 or newer.
+Needs Node 24.
 
 ```bash
 npm install
 npm run dev            # http://localhost:5173
 ```
 
-For uploads, put `GEMINI_API_KEY=...` in `.env.local`. For production: `npm run build && npm run preview` (uses `PORT`).
+For uploads, put `GEMINI_API_KEY=...` in `.env.local`. For production: `npm run build && npm run preview` (uses `PORT`). It also deploys to Vercel as is; set `GEMINI_API_KEY` in the project settings.
 
 ```bash
 npm test

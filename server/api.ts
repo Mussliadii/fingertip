@@ -45,10 +45,13 @@ function key() {
 
 /** Tries each model in turn. Busy errors arrive quickly and often clear within seconds, so it goes round again. */
 async function firstToAnswer<T>(job: string, models: string[], ask: (model: string) => Promise<T>): Promise<T> {
+  const started = Date.now();
   for (const wait of [0, 5000, 10_000]) {
     if (wait) await new Promise((r) => setTimeout(r, wait));
     let busy = false;
     for (const model of models) {
+      // One call can take 90 s, and hosts often stop a request after 300 s.
+      if (Date.now() - started > 200_000) throw new Refusal(503, BUSY);
       try { return await ask(model); } catch (e) {
         const m = (e as Error).message;
         console.error(job, model, m.slice(0, 200));

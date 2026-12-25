@@ -4,3 +4,4 @@ node_modules
 eval/out
 dist
 .vercel
+build
