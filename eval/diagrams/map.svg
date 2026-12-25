@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" font-family="DejaVu Sans, Arial, sans-serif" font-size="24"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><rect width="1200" height="850" fill="#fffdf7"/><text x="600" y="45" text-anchor="middle" font-size="34">Tarin Island (north is up)</text>
+<rect x="40" y="70" width="1120" height="750" fill="#cfe6f3"/>
+<path d="M230 330C260 160 480 120 660 140C860 150 1030 230 1040 420C1050 600 900 740 690 730C560 725 520 640 400 660C250 670 200 500 230 330Z" fill="#f0e6c2" stroke="#8a7a45" stroke-width="6"/>
+<path d="M800 330C700 370 690 440 580 450C480 460 420 520 330 645" fill="none" stroke="#2c7fb8" stroke-width="10"/>
+<g fill="#a5815a" stroke="#5c4327" stroke-width="4"><path d="M760 330L820 210L880 330Z"/><path d="M840 340L895 235L950 340Z"/></g><text x="860" y="375" text-anchor="middle" >mountains</text>
+<ellipse cx="420" cy="290" rx="90" ry="48" fill="#8cc4e6" stroke="#2c7fb8" stroke-width="5"/><text x="420" y="298" text-anchor="middle" >lake</text>
+<path d="M290 520L860 600" stroke="#c0392b" stroke-width="7" stroke-dasharray="20 12"/><circle cx="290" cy="520" r="15"/><circle cx="860" cy="600" r="15"/><text x="290" y="490" text-anchor="middle" >Arda</text><text x="860" y="645" text-anchor="middle" >Belu</text><text x="620" y="425" text-anchor="middle" >river</text><text x="660" y="610" text-anchor="middle" >road</text></svg>

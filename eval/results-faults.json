@@ -1,0 +1,114 @@
+[
+ {
+  "name": "cell",
+  "id": "correct",
+  "fault": "",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "cell",
+  "id": "swap",
+  "fault": "labels nu and ch swapped",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "cell",
+  "id": "drawing",
+  "fault": "delete vacuole",
+  "wrong": [
+   "r3",
+   "t1",
+   "t5",
+   "t6"
+  ],
+  "rules": false
+ },
+ {
+  "name": "circuit",
+  "id": "correct",
+  "fault": "",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "circuit",
+  "id": "swap",
+  "fault": "labels ba and lq swapped",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "circuit",
+  "id": "drawing",
+  "fault": "mirror s1+s2+s3",
+  "wrong": [],
+  "rules": true
+ },
+ {
+  "name": "chart",
+  "id": "correct",
+  "fault": "",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "chart",
+  "id": "swap",
+  "fault": "labels may and jan swapped",
+  "wrong": [
+   "r1",
+   "r3",
+   "t6"
+  ],
+  "rules": false
+ },
+ {
+  "name": "chart",
+  "id": "drawing",
+  "fault": "halve bar_mar",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "web",
+  "id": "correct",
+  "fault": "",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "web",
+  "id": "swap",
+  "fault": "labels sn and du swapped",
+  "wrong": [
+   "r1",
+   "t2",
+   "t4"
+  ],
+  "rules": false
+ },
+ {
+  "name": "web",
+  "id": "drawing",
+  "notRun": "token budget reached"
+ },
+ {
+  "name": "map",
+  "id": "correct",
+  "fault": "",
+  "wrong": [],
+  "rules": false
+ },
+ {
+  "name": "map",
+  "id": "swap",
+  "notRun": "token budget reached"
+ },
+ {
+  "name": "map",
+  "id": "drawing",
+  "notRun": "token budget reached"
+ }
+]
