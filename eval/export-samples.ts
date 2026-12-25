@@ -8,7 +8,7 @@ const samples = Object.entries(TITLES).map(([id, name]) => {
   const { spec } = load(`eval/out/${id}-sheet.json`), { reading } = load(`eval/out/fault-${id}-correct.json`);
   const revised = id === "web" ? load("eval/revised/web.json") : undefined;
   copyFileSync(`eval/diagrams/${id}.png`, `public/samples/${id}.png`);
-  return { id, name, source: `samples/${id}.png`, spec: revised?.spec ?? spec, reading: revised?.reading ?? { notes: reading.notes, touches: reading.touches } };
+  return { id, name, source: `samples/${id}.png`, spec: revised?.spec ?? spec, first: revised && spec, reading: revised?.reading ?? { notes: reading.notes, touches: reading.touches } };
 });
 writeFileSync("src/web/samples.json", JSON.stringify(samples));
 writeFileSync("eval/results-faults.json", JSON.stringify(

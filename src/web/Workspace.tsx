@@ -7,6 +7,7 @@ import type { Doc, Reading } from "./App.tsx";
 import { savePdf, saveStl } from "./download.ts";
 import { liveRead } from "./liveRead.ts";
 import { Sheet, type Selection } from "./Sheet.tsx";
+import { measure, straighten, toGraph } from "../core/straighten.ts";
 import { Touch } from "./Touch.tsx";
 
 const TITLE: Record<string, string> = { margin: "Too near the edge", size: "Too small to feel", gap: "Lines too close", label: "Label too close", braille: "Braille problem", key: "Key problem", geometry: "Drawing problem" };
@@ -31,6 +32,9 @@ export function Workspace({ doc }: { doc: Doc }) {
 
   const issues = useMemo(() => check(spec), [spec]);
   const steps = useMemo(() => guide(spec), [spec]);
+  const paths = useMemo(() => { const g = toGraph(spec); return g && measure(g); }, [spec]);
+  const [outcome, setOutcome] = useState<{ spec: TactileSpec; text: string }>();
+  const straightened = outcome?.spec === spec ? outcome.text : "";
 
   const commit = (next: TactileSpec, from = spec) => { setPast((p) => [...p.slice(-49), from]); setSpec(next); };
   const undo = () => { const last = past.at(-1); if (last) { setSpec(last); setPast(past.slice(0, -1)); setSel(null); } };
@@ -53,6 +57,17 @@ export function Workspace({ doc }: { doc: Doc }) {
   const askReader = () => run("The touch reader is starting", async () => {
     const at = spec, r = await liveRead(at, (message) => { if (alive.current) setWork(message); });
     if (alive.current) { setReading(r); setReadSpec(at); setReplay(1); }
+  });
+
+  const straightenPaths = () => run("Looking for a straighter layout", async () => {
+    await new Promise((r) => setTimeout(r, 30)); // lets the notice appear before the search
+    const r = straighten(spec);
+    if (!r) return setOutcome({ spec, text: "No better layout was found, so nothing was changed." });
+    setSel(null);
+    setReplay(0);
+    commit(r.spec);
+    const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+    setOutcome({ spec: r.spec, text: `Slanted paths: ${r.before.slanted} before, ${r.after.slanted} now. Crossings: ${r.before.crossings} before, ${r.after.crossings} now.${r.after.bends ? ` ${count(r.after.bends, "path")} now ${r.after.bends === 1 ? "has" : "have"} a right-angle bend.` : ""} The links are the same.` });
   });
 
   const shape = sel?.type === "shape" ? spec.shapes.find((s) => s.id === sel.id) : undefined;
@@ -103,6 +118,17 @@ export function Workspace({ doc }: { doc: Doc }) {
           {issues.length === 0 ? <p>No rule breaks found: spacing, size, margins and labels.</p>
             : <ul className="issues">{issues.map((i, k) => <li key={k}><strong>{TITLE[i.rule] ?? i.rule}</strong>{explain(i, spec)}</li>)}</ul>}
         </section>
+        {mode === "edit" && paths && (
+          <section className="panel" aria-live="polite">
+            <h2>Paths</h2>
+            {straightened && <p>{straightened}</p>}
+            {paths.slanted + paths.crossings > 0 ? <>
+              <p>{paths.slanted} slanted and {paths.crossings} crossing. A teacher told us that straight level or upright paths are easier to follow by touch.</p>
+              <button className="btn" disabled={!!work} onClick={straightenPaths}>Straighten paths</button>
+            </> : !straightened && <p>Every path runs level or upright, and none cross.</p>}
+            {doc.first && paths.slanted === 0 && <button className="btn" onClick={() => { setSel(null); setReplay(0); commit(doc.first!); }}>Try it on our first version</button>}
+          </section>
+        )}
         <section className="panel">
           <h2>Touch reader's notes</h2>
           {reading ? <>

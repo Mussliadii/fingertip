@@ -1,0 +1,26 @@
+{
+ "diagrams": 300,
+ "notReadAsLinks": 0,
+ "alreadyStraight": 0,
+ "noBetterLayout": 26,
+ "straightened": 274,
+ "fullyStraight": 205,
+ "slantedBefore": 1620,
+ "slantedAfter": 0,
+ "crossingsBefore": 547,
+ "crossingsAfter": 0,
+ "bendsAfter": 85,
+ "linksChanged": 0,
+ "ruleBreaksAfter": 0,
+ "straightenedByNumberOfParts": {
+  "4": "42 of 42",
+  "5": "43 of 43",
+  "6": "43 of 43",
+  "7": "40 of 43",
+  "8": "39 of 43",
+  "9": "36 of 43",
+  "10": "31 of 43"
+ },
+ "medianMs": 142,
+ "slowestMs": 355
+}

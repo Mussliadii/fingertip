@@ -13,8 +13,9 @@ Built for SLAY HACKS 2026.
 1. **Draws.** An AI model picks what the diagram teaches, drops decoration, and returns shapes in millimetres on an A4 sheet. It lists what it left out.
 2. **Checks.** Plain code tests spacing, size, margins, braille and the key. It uses the 3 mm (1/8 in) clearance that [BANA's guidelines](https://brailleauthority.org/tg/web-manual/tgmanual.html) give around labels and point symbols. The other limits are our own.
 3. **Explores.** An AI "touch reader" that never sees the sheet names spots to touch, gets a blurred 14 mm circle for each, and writes notes on what felt confusing.
-4. **Hands over to the teacher.** Drag parts, change textures and labels, undo. *Feel it* mode hides the sheet except for one fingertip.
-5. **Prints.** A PDF with the sheet, key and a spoken-style guide for the student's hand, or an STL in two halves that fit a 220 mm printer bed.
+4. **Straightens.** For diagrams of linked parts, *Straighten paths* lays the sheet out again so paths run level or upright. This is our own search, not AI (see below).
+5. **Hands over to the teacher.** Drag parts, change textures and labels, undo. *Feel it* mode hides the sheet except for one fingertip.
+6. **Prints.** A PDF with the sheet, key and a spoken-style guide for the student's hand, or an STL in two halves that fit a 220 mm printer bed.
 
 Five saved examples need no AI and no key. Editing, checking, *Feel it* and downloads all run in the browser.
 
@@ -33,6 +34,42 @@ We wanted to claim that the touch reader catches wrong sheets. We broke sheets o
 An earlier round asked whether redrawing after a touch test improves understanding. It showed nothing: on the one diagram we ran, the reader scored 6 of 6 even without touching the sheet.
 
 The experiment used Claude Opus 5.6. Live uploads use Gemini, which we have not measured. Raw outcomes: [`eval/results-faults.json`](eval/results-faults.json).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  P[Photo of a diagram] --> D["Drawing AI<br/>(Gemini)"]
+  D --> S["Sheet as data<br/>shapes and labels in mm, checked by zod"]
+  S --> C["Layout rules<br/>(plain code)"]
+  S --> X["Straighten paths<br/>(plain code)"] --> S
+  S --> R[One renderer]
+  R --> F["14 mm fingertip patches"] --> T["Touch reader AI<br/>never sees the sheet"] --> N[Notes for the teacher]
+  C --> H{Teacher decides}
+  N --> H
+  H -->|edits| S
+  R --> O["PDF, STL, raised preview, Feel it"]
+```
+
+Everything reads the same sheet data, so the picture on screen, the print, the 3D file and what the AI "feels" can't drift apart.
+
+## Straighten paths
+
+A teacher told us slanted lines are hard to follow by touch. Asking the AI for straight lines helps but isn't reliable, so [`src/core/straighten.ts`](src/core/straighten.ts) does it in code:
+
+1. **Read the sheet as a graph.** Which part links to which, from the drawn lines alone. Maps, charts, circuits and drawings of real things are refused, because position carries meaning there.
+2. **Search.** Simulated annealing places the parts on a 5 by 4 grid. It pays for crossings and bends, and lightly for moving something above what it used to be below. The seed is fixed, so the same sheet always gives the same answer.
+3. **Draw and distrust.** The new sheet is read back into a graph. If any link changed, if it breaks more layout rules, or if it isn't better, the old sheet stays.
+
+On 300 random diagrams of 4 to 10 parts (`node eval/straighten.ts`, no AI):
+
+| | Before | After |
+|---|---:|---:|
+| Slanted paths | 1,620 | 0 |
+| Crossings | 547 | 0 |
+| Right-angle bends | 0 | 85 |
+
+That is for the 274 diagrams it could improve. The other 26 were left unchanged. All 26 have a part with more than four links, and here each side of a part carries one path, so four is the limit. No link changed and no layout rule was broken in the 274. The median time was about 0.15 s on a laptop. These are made-up diagrams, and straighter on paper is not proof of easier by touch.
 
 ## What a teacher changed
 
@@ -79,6 +116,7 @@ For uploads, put `GEMINI_API_KEY=...` in `.env.local`. For production: `npm run 
 ```bash
 npm test
 npm run typecheck
+node eval/straighten.ts   # the 300-diagram check, about a minute
 ```
 
 `src/core` holds the engine, `src/web` the interface, `server` the upload API and `eval` the experiment.

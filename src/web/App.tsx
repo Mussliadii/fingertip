@@ -4,7 +4,7 @@ import data from "./samples.json" with { type: "json" };
 import { Workspace } from "./Workspace.tsx";
 
 export interface Reading { notes: string; touches: { x: number; y: number }[] }
-export interface Doc { id: string; name: string; source: string; spec: TactileSpec; reading?: Reading; live?: string }
+export interface Doc { id: string; name: string; source: string; spec: TactileSpec; reading?: Reading; live?: string; first?: TactileSpec }
 const SAMPLES = data as Doc[];
 
 /** Shrinks a photo in the browser before it is sent. */
