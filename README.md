@@ -51,7 +51,7 @@ A screen reader can read a caption aloud, but it can't let a student follow an a
 
 ## Features
 
-| | |
+| Step | What it does |
 |---|---|
 | **Draw** | An AI model picks what the diagram teaches and returns shapes in millimetres on an A4 sheet |
 | **Check** | Spacing, size, margins, braille and key. Uses the 3 mm (1/8 in) clearance that [BANA's guidelines](https://brailleauthority.org/tg/web-manual/tgmanual.html) give around labels and point symbols; the other limits are our own |
@@ -63,7 +63,7 @@ A screen reader can read a caption aloud, but it can't let a student follow an a
 
 | The touch reader's path | Raised preview |
 |---|---|
-| ![Yellow circles on the sheet show each spot the AI touched](docs/touch-reader.jpg) | ![A shaded preview of the water cycle as raised lines on paper](docs/raised.jpg) |
+| ![Yellow circles on the sheet show each spot the AI touched](docs/touch-reader.jpg) | ![A shaded preview of a circuit diagram as raised lines on paper](docs/raised.jpg) |
 
 ## How it works
 
