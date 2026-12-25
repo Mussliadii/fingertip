@@ -76,7 +76,9 @@ export function App() {
       <footer>
         <h2>What we tested, and what failed</h2>
         <p>An AI "touch reader" explores each sheet through 14&nbsp;mm fingertip circles. We hoped its answers would catch wrong sheets. We broke sheets on purpose to find out, and it missed too many: <strong>3 of 7 caught, with no false alarms on 5 correct sheets</strong>. We had set the bar at 7 of 10; three more runs were cut off by our token limit and could not have changed the result.</p>
-        <p>So Fingertip never says a sheet is correct. The reader's notes point to spots worth checking, and the teacher decides. No blind reader has tested these sheets yet.</p>
+        <p>So Fingertip never says a sheet is correct. The reader's notes point to spots worth checking, and the teacher decides.</p>
+        <h2>What a teacher changed</h2>
+        <p>A teacher of blind students looked at two examples on screen. They called the idea very useful, but said slanted lines are hard to follow and labels should always sit in the same place. So the food web now has only straight paths with each label above its box, and new drawings are asked to do the same where they can. No blind reader has tested these sheets yet.</p>
       </footer>
     </>
   );

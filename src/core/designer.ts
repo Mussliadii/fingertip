@@ -10,6 +10,8 @@ Coordinates are mm on a ${SHEET.w} x ${SHEET.h} landscape sheet, origin top-left
 - Give the most important parts a texture or a thicker line, so different things feel different.
 - Label parts with 1 to 3 letter codes. A code is about 6 mm wide per letter and 7 mm high. Its box must stay ${CLEARANCE} mm away from every line and every other label.
 - Separate lines stay ${CLEARANCE} mm apart unless they really cross or join.
+- Fingers follow straight level or upright lines best. Where a line only shows a link, as in food webs, flow charts and cycles, run it straight across or straight up and down. Set the parts out on a grid so links do not slant, bend or cross, and say in the omitted list that parts were moved. Never move parts whose place carries meaning, as on maps, charts, circuits and drawings of real things.
+- Put every code in the same place beside its part: just above its left edge with 4 mm clear, or just to its right if there is no room above.
 - For an ellipse give exactly two points: the centre, then centre plus (rx, ry).
 - Key meanings are names only. Never put a position, count or value from the picture in the title or key, except numbers printed on an axis.
 - Later shapes are drawn over earlier ones; a closed shape hides what is under it.`;

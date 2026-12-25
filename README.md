@@ -34,9 +34,20 @@ An earlier round asked whether redrawing after a touch test improves understandi
 
 The experiment used Claude Opus 5.6. Live uploads use Gemini, which we have not measured. Raw outcomes: [`eval/results-faults.json`](eval/results-faults.json).
 
+## What a teacher changed
+
+A teacher of blind students in Indonesia opened the app, looked at the food web and plant cell on screen, and answered our questions in writing. They called it "very useful", and said two things would trip students up: slanted connecting lines, because students learn to follow level and upright paths, and labels that are not always in the same place.
+
+The same evening we:
+
+- laid the food web out again, so all 8 arrows are straight, none cross, and every label sits above its box (`eval/revise-web.ts`);
+- added both rules to the drawing instructions for uploads. In two tries after the change, the same food web picture came back with 8 arrows and none slanted. A water cycle still had one slanted arrow.
+
+We have not shown that the new layout reads better. On the new food web the AI touch reader (Gemini) found the boxes and arrows but felt only inside the boxes, missed the labels above them, and answered 1 of 8 questions. A student can be told where labels are; whether that is enough needs testing with students. The experiment above used the old food web.
+
 ## Limits
 
-- **No blind person or teacher has tested these sheets yet.** That is the most important next step.
+- **No blind person has tested these sheets yet.** One teacher has reviewed two of them on screen. Testing with students is the most important next step.
 - No sheet has been printed on swell paper or a 3D printer yet.
 - The fingertip model has one still finger and no pressure or movement. It assumes a fluent braille reader.
 - Labels are uncontracted braille, letters a to z and digits only.
@@ -47,8 +58,8 @@ The experiment used Claude Opus 5.6. Live uploads use Gemini, which we have not 
 
 | Job | Model |
 |---|---|
-| Drawing the five saved examples, and their touch notes | Claude Opus 5.6 |
-| Drawing a sheet from an uploaded photo | Gemini (`gemini-3.6-flash`, then `gemini-helium` if busy) |
+| Drawing the five saved examples, and their touch notes | Claude Opus 5.6. The food web was laid out again with Claude Code, and its notes come from `gemini-helium` |
+| Drawing a sheet from an uploaded photo | Gemini (`gemini-3.6-flash`, then three others if it is busy or out of quota) |
 | Live touch reader | Gemini, same order |
 | Writing the code | Claude Code, directed by the author |
 

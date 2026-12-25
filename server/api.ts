@@ -11,7 +11,8 @@ import { SHEET } from "../src/core/spec.ts";
 
 const local = existsSync(".env.local") ? parseEnv(readFileSync(".env.local", "utf8")) : {};
 const env = (k: string) => local[k] || process.env[k] || "";
-const MODELS = (env("GEMINI_MODELS") || "gemini-3.6-flash,gemini-helium").split(",");
+// Each model has its own small free daily quota, so several are listed.
+const MODELS = (env("GEMINI_MODELS") || "gemini-3.6-flash,gemini-helium,gemini-3.5-flash-lite,gemini-3-flash-preview").split(",");
 const ROUNDS = 3, MAX_BODY = 6_000_000;
 
 class Refusal extends Error { readonly status: number; constructor(status: number, message: string) { super(message); this.status = status; } }

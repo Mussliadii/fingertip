@@ -1,0 +1,694 @@
+{
+ "spec": {
+  "title": "Pond food web (arrow points to the eater)",
+  "shapes": [
+   {
+    "id": "snail",
+    "name": "Snail box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 23,
+      "y": 24
+     },
+     {
+      "x": 67,
+      "y": 24
+     },
+     {
+      "x": 67,
+      "y": 48
+     },
+     {
+      "x": 23,
+      "y": 48
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "fish",
+    "name": "Fish box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 126,
+      "y": 24
+     },
+     {
+      "x": 170,
+      "y": 24
+     },
+     {
+      "x": 170,
+      "y": 48
+     },
+     {
+      "x": 126,
+      "y": 48
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "heron",
+    "name": "Heron box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 229,
+      "y": 24
+     },
+     {
+      "x": 273,
+      "y": 24
+     },
+     {
+      "x": 273,
+      "y": 48
+     },
+     {
+      "x": 229,
+      "y": 48
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "duck",
+    "name": "Duck box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 229,
+      "y": 98
+     },
+     {
+      "x": 273,
+      "y": 98
+     },
+     {
+      "x": 273,
+      "y": 122
+     },
+     {
+      "x": 229,
+      "y": 122
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "algae",
+    "name": "Algae box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 23,
+      "y": 172
+     },
+     {
+      "x": 67,
+      "y": 172
+     },
+     {
+      "x": 67,
+      "y": 196
+     },
+     {
+      "x": 23,
+      "y": 196
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "beetle",
+    "name": "Beetle box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 126,
+      "y": 172
+     },
+     {
+      "x": 170,
+      "y": 172
+     },
+     {
+      "x": 170,
+      "y": 196
+     },
+     {
+      "x": 126,
+      "y": 196
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "reeds",
+    "name": "Reeds box",
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 229,
+      "y": 172
+     },
+     {
+      "x": 273,
+      "y": 172
+     },
+     {
+      "x": 273,
+      "y": 196
+     },
+     {
+      "x": 229,
+      "y": 196
+     }
+    ],
+    "stroke": "medium",
+    "dashed": false,
+    "arrow": false,
+    "texture": "none"
+   },
+   {
+    "id": "algae_snail",
+    "name": "Arrow from algae to snail",
+    "kind": "line",
+    "points": [
+     {
+      "x": 45,
+      "y": 168
+     },
+     {
+      "x": 45,
+      "y": 52
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "algae_beetle",
+    "name": "Arrow from algae to beetle",
+    "kind": "line",
+    "points": [
+     {
+      "x": 71,
+      "y": 184
+     },
+     {
+      "x": 122,
+      "y": 184
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "reeds_beetle",
+    "name": "Arrow from reeds to beetle",
+    "kind": "line",
+    "points": [
+     {
+      "x": 225,
+      "y": 184
+     },
+     {
+      "x": 174,
+      "y": 184
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "reeds_duck",
+    "name": "Arrow from reeds to duck",
+    "kind": "line",
+    "points": [
+     {
+      "x": 251,
+      "y": 168
+     },
+     {
+      "x": 251,
+      "y": 126
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "snail_fish",
+    "name": "Arrow from snail to fish",
+    "kind": "line",
+    "points": [
+     {
+      "x": 71,
+      "y": 36
+     },
+     {
+      "x": 122,
+      "y": 36
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "beetle_fish",
+    "name": "Arrow from beetle to fish",
+    "kind": "line",
+    "points": [
+     {
+      "x": 148,
+      "y": 168
+     },
+     {
+      "x": 148,
+      "y": 52
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "fish_heron",
+    "name": "Arrow from fish to heron",
+    "kind": "line",
+    "points": [
+     {
+      "x": 174,
+      "y": 36
+     },
+     {
+      "x": 225,
+      "y": 36
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   },
+   {
+    "id": "duck_heron",
+    "name": "Arrow from duck to heron",
+    "kind": "line",
+    "points": [
+     {
+      "x": 251,
+      "y": 94
+     },
+     {
+      "x": 251,
+      "y": 52
+     }
+    ],
+    "stroke": "thick",
+    "dashed": false,
+    "arrow": true,
+    "texture": "none"
+   }
+  ],
+  "labels": [
+   {
+    "code": "sn",
+    "x": 23,
+    "y": 13.4,
+    "meaning": "snail"
+   },
+   {
+    "code": "fi",
+    "x": 126,
+    "y": 13.4,
+    "meaning": "fish"
+   },
+   {
+    "code": "he",
+    "x": 229,
+    "y": 13.4,
+    "meaning": "heron"
+   },
+   {
+    "code": "du",
+    "x": 229,
+    "y": 87.4,
+    "meaning": "duck"
+   },
+   {
+    "code": "al",
+    "x": 23,
+    "y": 161.4,
+    "meaning": "algae"
+   },
+   {
+    "code": "be",
+    "x": 126,
+    "y": 161.4,
+    "meaning": "beetle"
+   },
+   {
+    "code": "re",
+    "x": 229,
+    "y": 161.4,
+    "meaning": "reeds"
+   }
+  ],
+  "omitted": [
+   "Green box colour and pale background",
+   "Rounded corners of the boxes, drawn square here",
+   "Full names inside the boxes, replaced by codes above each box",
+   "The boxes are moved so that every arrow runs straight across or straight up. The links are the same as in the source"
+  ]
+ },
+ "reading": {
+  "notes": "Found 3 boxes in top row (y=23..47 at x=45, 150, 255) with right-pointing arrows between them, 1 box at middle-right (x=255, y=98..122), and 3 boxes in bottom row (y=170..195 at x=45, 150, 255) with vertical connecting lines/arrows. No braille labels were read out at the touched box interiors, so specific organisms and exact arrow counts could not be confirmed.",
+  "touches": [
+   {
+    "x": 45,
+    "y": 50
+   },
+   {
+    "x": 115,
+    "y": 50
+   },
+   {
+    "x": 185,
+    "y": 50
+   },
+   {
+    "x": 255,
+    "y": 50
+   },
+   {
+    "x": 45,
+    "y": 105
+   },
+   {
+    "x": 115,
+    "y": 105
+   },
+   {
+    "x": 185,
+    "y": 105
+   },
+   {
+    "x": 255,
+    "y": 105
+   },
+   {
+    "x": 45,
+    "y": 160
+   },
+   {
+    "x": 115,
+    "y": 160
+   },
+   {
+    "x": 185,
+    "y": 160
+   },
+   {
+    "x": 255,
+    "y": 160
+   },
+   {
+    "x": 45,
+    "y": 30
+   },
+   {
+    "x": 150,
+    "y": 30
+   },
+   {
+    "x": 255,
+    "y": 30
+   },
+   {
+    "x": 45,
+    "y": 85
+   },
+   {
+    "x": 150,
+    "y": 85
+   },
+   {
+    "x": 255,
+    "y": 85
+   },
+   {
+    "x": 45,
+    "y": 140
+   },
+   {
+    "x": 150,
+    "y": 140
+   },
+   {
+    "x": 255,
+    "y": 140
+   },
+   {
+    "x": 45,
+    "y": 185
+   },
+   {
+    "x": 150,
+    "y": 185
+   },
+   {
+    "x": 255,
+    "y": 185
+   },
+   {
+    "x": 45,
+    "y": 35
+   },
+   {
+    "x": 80,
+    "y": 35
+   },
+   {
+    "x": 115,
+    "y": 35
+   },
+   {
+    "x": 150,
+    "y": 35
+   },
+   {
+    "x": 185,
+    "y": 35
+   },
+   {
+    "x": 220,
+    "y": 35
+   },
+   {
+    "x": 255,
+    "y": 35
+   },
+   {
+    "x": 45,
+    "y": 170
+   },
+   {
+    "x": 80,
+    "y": 170
+   },
+   {
+    "x": 150,
+    "y": 170
+   },
+   {
+    "x": 220,
+    "y": 170
+   },
+   {
+    "x": 255,
+    "y": 170
+   },
+   {
+    "x": 35,
+    "y": 35
+   },
+   {
+    "x": 55,
+    "y": 35
+   },
+   {
+    "x": 140,
+    "y": 35
+   },
+   {
+    "x": 160,
+    "y": 35
+   },
+   {
+    "x": 245,
+    "y": 35
+   },
+   {
+    "x": 265,
+    "y": 35
+   },
+   {
+    "x": 35,
+    "y": 182
+   },
+   {
+    "x": 55,
+    "y": 182
+   },
+   {
+    "x": 140,
+    "y": 182
+   },
+   {
+    "x": 160,
+    "y": 182
+   },
+   {
+    "x": 245,
+    "y": 182
+   },
+   {
+    "x": 265,
+    "y": 182
+   },
+   {
+    "x": 45,
+    "y": 65
+   },
+   {
+    "x": 150,
+    "y": 65
+   },
+   {
+    "x": 255,
+    "y": 65
+   },
+   {
+    "x": 45,
+    "y": 95
+   },
+   {
+    "x": 150,
+    "y": 95
+   },
+   {
+    "x": 255,
+    "y": 95
+   },
+   {
+    "x": 45,
+    "y": 125
+   },
+   {
+    "x": 150,
+    "y": 125
+   },
+   {
+    "x": 255,
+    "y": 125
+   },
+   {
+    "x": 45,
+    "y": 155
+   },
+   {
+    "x": 150,
+    "y": 155
+   },
+   {
+    "x": 255,
+    "y": 155
+   },
+   {
+    "x": 45,
+    "y": 28
+   },
+   {
+    "x": 150,
+    "y": 28
+   },
+   {
+    "x": 255,
+    "y": 28
+   },
+   {
+    "x": 45,
+    "y": 42
+   },
+   {
+    "x": 150,
+    "y": 42
+   },
+   {
+    "x": 255,
+    "y": 42
+   },
+   {
+    "x": 255,
+    "y": 108
+   },
+   {
+    "x": 255,
+    "y": 114
+   },
+   {
+    "x": 45,
+    "y": 180
+   },
+   {
+    "x": 150,
+    "y": 180
+   },
+   {
+    "x": 255,
+    "y": 180
+   },
+   {
+    "x": 150,
+    "y": 175
+   }
+  ]
+ },
+ "reader": "gemini-helium",
+ "score": 1,
+ "of": 8
+}
