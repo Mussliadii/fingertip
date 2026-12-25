@@ -4,6 +4,8 @@
 
 Upload a photo of a diagram. Fingertip redraws it with raised lines, textures and braille codes, checks the layout, and lets the teacher fix it before printing on swell paper or a 3D printer.
 
+**Try it: https://fingertip-green.vercel.app** (no account needed)
+
 Built for SLAY HACKS 2026.
 
 ## What it does
